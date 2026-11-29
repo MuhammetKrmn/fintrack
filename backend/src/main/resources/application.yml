@@ -1,3 +1,29 @@
+# ===== Tüm profiller için ortak ayarlar =====
 spring:
   application:
     name: fintrack-backend
+  profiles:
+    default: dev                 # Profil belirtilmezse dev çalışır (IDE'den çalıştırırken)
+  jpa:
+    open-in-view: false          # DB bağlantısını HTTP isteği boyunca açık tutma
+    hibernate:
+      ddl-auto: validate         # Şemayı Hibernate değil Flyway yönetir (NF-24)
+
+---
+# ===== dev profili: IDE'den çalışır, servislere localhost üzerinden bağlanır (9.3) =====
+spring:
+  config:
+    activate:
+      on-profile: dev
+    import: # Kök dizindeki .env'den şifreleri oku
+      - optional:file:./.env[.properties]        # Kök klasörden çalıştırılırsa (IntelliJ)
+      - optional:file:../.env[.properties]       # backend/ klasöründen çalıştırılırsa (mvnw)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${FINTRACK_DB_NAME}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+
+management:
+  endpoint:
+    health:
+      show-details: always       # Yalnızca dev'de: health çıktısında DB durumunu da göster
