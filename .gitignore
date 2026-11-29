@@ -1,0 +1,39 @@
+# ===== Gizli bilgiler (9.7) =====
+.env
+.env.*
+!.env.example
+
+# ===== Java / Maven (backend, log-consumer) =====
+target/
+*.class
+hs_err_pid*
+replay_pid*
+
+# ===== Node / React / Vite (web) =====
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.local
+npm-debug.log*
+
+# ===== Expo / React Native (mobile) =====
+.expo/
+web-build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# ===== IDE =====
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# ===== Loglar ve işletim sistemi =====
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store

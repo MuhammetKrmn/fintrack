@@ -1,0 +1,6 @@
+# Tüm metin dosyaları repoda ve çalışma klasöründe LF satır sonuyla tutulur
+* text=auto eol=lf
+
+# Windows'a özel script'ler CRLF kalmalı (cmd.exe LF ile bazen hatalı çalışır)
+*.cmd text eol=crlf
+*.bat text eol=crlf
