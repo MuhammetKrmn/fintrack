@@ -1,0 +1,53 @@
+# FinTrack - Docker Compose (9.3)
+# F1: yalnızca postgres + redis (profilsiz servisler)
+
+name: fintrack
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: fintrack-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${FINTRACK_DB_NAME}
+      TZ: ${TZ}
+      PGTZ: ${TZ}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    mem_limit: 512m
+    networks:
+      - fintrack-net
+
+  redis:
+    image: redis:8-alpine
+    container_name: fintrack-redis
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    mem_limit: 128m
+    networks:
+      - fintrack-net
+
+volumes:
+  postgres-data:
+
+networks:
+  fintrack-net:
+    driver: bridge
